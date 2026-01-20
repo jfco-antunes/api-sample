@@ -1,0 +1,33 @@
+Como testar cada rota (Resumo Rápido)
+Com o servidor rodando (uvicorn main:app --reload --port 8000), aqui estão os comandos curl prontos para sua aula:
+
+1. Teste Síncrono (Trava o terminal):
+
+Bash
+
+curl -X POST http://localhost:8000/upload-sync \
+  -H "Content-Type: application/json" \
+  -d '{"video_id": "teste_sync"}'
+
+2. Teste Webhook (Requer URL do webhook.site):
+
+Bash
+
+curl -X POST http://localhost:8000/upload-async \
+  -H "Content-Type: application/json" \
+  -d '{"webhook_url": "SUA_URL_AQUI"}'
+
+3. Teste Polling (Inicia o processo):
+
+Bash
+
+curl -X POST http://localhost:8000/upload-polling \
+  -H "Content-Type: application/json" \
+  -d '{}'
+(Depois use o ID retornado para consultar /status/{id})
+
+4. Teste com o Clinte de polling
+
+Bash
+
+python3 cliente_polling.py
